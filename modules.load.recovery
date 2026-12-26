@@ -104,6 +104,7 @@ altmode-glink.ko
 pmic-glink-debug.ko
 qcom_stats.ko
 rpm_master_stat.ko
+eud.ko
 boot_stats.ko
 core_hang_detect.ko
 hung_task_enh.ko

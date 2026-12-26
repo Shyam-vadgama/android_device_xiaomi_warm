@@ -73,10 +73,7 @@ BOARD_KERNEL_IMAGE_NAME := Image
 
 BOARD_KERNEL_CMDLINE := \
     swinfo.fingerprint=$(LINEAGE_VERSION) \
-    mtdoops.fingerprint=$(LINEAGE_VERSION) \
-    loglevel=7 \
-    log_buf_len=1M \
-    printk.devkmsg=on
+    mtdoops.fingerprint=$(LINEAGE_VERSION)
 
 BOARD_BOOTCONFIG := \
     androidboot.hardware=qcom \
@@ -91,6 +88,7 @@ BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 BOARD_CUSTOM_DTBIMG_MK := $(DEVICE_PATH)/dtbimg.mk
 TARGET_MERGE_DTBS_WILDCARD := *pitti*
+TARGET_MERGE_DTBOS_WILDCARD := warm-sm4635-overlay
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm4635
 TARGET_KERNEL_CONFIG := \
