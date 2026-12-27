@@ -375,11 +375,18 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
 
-# WiFi firmware symlinks
+# Firmware symlinks
 PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink \
     firmware_wlan_mac.bin_symlink \
-    firmware_WCNSS_qcom_cfg.ini_symlink
+    firmware_WCNSS_qcom_cfg.ini_symlink \
+    firmware_focaltech_ts_fw_hkc.bin_symlink
+
+# Recovery touch firmware (HKC FT8057M) if vendor blobs are present
+ifneq ($(wildcard vendor/xiaomi/warm/proprietary/odm/firmware/focaltech_ts_fw_hkc.bin),)
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/warm/proprietary/odm/firmware/focaltech_ts_fw_hkc.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw_hkc.bin
+endif
 
 # Vendor
 $(call inherit-product, vendor/xiaomi/warm/warm-vendor.mk)

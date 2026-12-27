@@ -67,6 +67,7 @@ import /vendor/etc/ueventd.qcom.userdebug.rc
 # Below macro will be read by uevent and path will
 # be added to search path for firmware loading
 firmware_directories /vendor/firmware_mnt/image/
+firmware_directories /odm/firmware/
 
 subsystem dma_heap
     devname uevent_devpath

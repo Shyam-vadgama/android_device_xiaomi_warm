@@ -29,3 +29,10 @@ install_symlink {
     symlink_target: "/vendor/etc/wifi/adrastea/WCNSS_qcom_cfg.ini",
     vendor: true,
 }
+
+install_symlink {
+    name: "firmware_focaltech_ts_fw_hkc.bin_symlink",
+    installed_location: "firmware/focaltech_ts_fw_hkc.bin",
+    symlink_target: "/odm/firmware/focaltech_ts_fw_hkc.bin",
+    vendor: true,
+}

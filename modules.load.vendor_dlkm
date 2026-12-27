@@ -189,5 +189,5 @@ msm_video.ko
 camera.ko
 msm_kgsl.ko
 qts.ko
-nt36xxx-spi.ko
 focaltech_fts.ko
+nt36xxx-spi.ko
