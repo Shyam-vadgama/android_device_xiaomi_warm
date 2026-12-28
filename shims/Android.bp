@@ -1,0 +1,32 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libwfdconfigutils_shim",
+    srcs: ["wfdconfigutils_shim.cpp"],
+    system_ext_specific: true,
+    compile_multilib: "64",
+}
+
+cc_library_shared {
+    name: "libwfdnative_shim",
+    srcs: ["wfdnative_shim.cpp"],
+    version_script: "libwfdnative_shim.map",
+    system_ext_specific: true,
+    compile_multilib: "64",
+}
+
+cc_library_shared {
+    name: "libwfdmmsrc_shim",
+    srcs: ["wfdmmsrc_shim.cpp"],
+    shared_libs: [
+        "libbinder",
+        "libgui",
+        "libui",
+        "libutils",
+    ],
+    system_ext_specific: true,
+    compile_multilib: "64",
+}

@@ -91,6 +91,7 @@ TARGET_MERGE_DTBS_WILDCARD := *pitti*
 TARGET_MERGE_DTBOS_WILDCARD := warm-sm4635-overlay
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm4635
+TARGET_KERNEL_ADDITIONAL_FLAGS := TARGET_BOARD_PLATFORM=pitti
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/pitti_GKI.config \

@@ -7,6 +7,21 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
+# Lunaris build flags (must precede common_full_phone.mk)
+WITH_GMS := true
+WITH_BCR := true
+WITH_ADB_INSECURE := true
+WITH_PIXEL_LAUNCHER := false
+TARGET_USE_WALLPAPERS := false
+TARGET_OPTIMIZED_DEXOPT := true
+TARGET_ENABLE_BLUR := true
+SURFACE_FLINGER_BOOST := true
+USE_REALITY_ENGINE := true
+TARGET_BOOT_ANIMATION_RES := 720
+
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -28,3 +43,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 # GMS
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+# Lunaris / OTA properties
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=Shyam-vadgama \
+    lineage.updater.uri=https://raw.githubusercontent.com/shyam-vadgama/warm_ota/luna/ota.json

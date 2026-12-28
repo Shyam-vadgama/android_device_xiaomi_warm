@@ -18,6 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/xiaomi/warm',
     'hardware/qcom-caf/sm8650',
     'hardware/qcom-caf/wlan',
     'hardware/xiaomi',
@@ -48,8 +49,17 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?s)^.*?(?=<manifest)', ''),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
+    'system_ext/lib64/libwfdconfigutils.so': blob_fixup()
+        .add_needed('libwfdconfigutils_shim.so'),
+    'system_ext/lib64/libwfddisplayconfig.so': blob_fixup()
+        .replace_needed('vendor.qti.hardware.display.config-V16-ndk.so', 'vendor.qti.hardware.display.config-V15-ndk.so'),
+    'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
+        .remove_needed('libaudiobase.so')
+        .add_needed('libwfdmmsrc_shim.so'),
+    'system_ext/lib64/libwfdnative.so': blob_fixup()
+        .add_needed('libwfdnative_shim.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .remove_needed('libaudiobase.so'),
     (
         'odm/lib64/hw/displayfeature.default.so',
         'vendor/lib64/libdpps.so',

@@ -331,7 +331,6 @@ PRODUCT_PACKAGES += \
     usb_compositions.conf
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.adb.secure=0 \
     persist.sys.usb.config=adb
 
 PRODUCT_COPY_FILES += \
@@ -380,7 +379,10 @@ PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink \
     firmware_wlan_mac.bin_symlink \
     firmware_WCNSS_qcom_cfg.ini_symlink \
-    firmware_focaltech_ts_fw_hkc.bin_symlink
+    firmware_focaltech_ts_fw_hkc.bin_symlink \
+    libwfdconfigutils_shim \
+    libwfdmmsrc_shim \
+    libwfdnative_shim
 
 # Recovery touch firmware (HKC FT8057M) if vendor blobs are present
 ifneq ($(wildcard vendor/xiaomi/warm/proprietary/odm/firmware/focaltech_ts_fw_hkc.bin),)
