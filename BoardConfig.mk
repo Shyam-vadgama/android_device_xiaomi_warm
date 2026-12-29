@@ -257,3 +257,6 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Vendor
 include vendor/xiaomi/warm/BoardConfigVendor.mk
+
+# Dolby Atmos
+-include vendor/xiaomi/warm-dolby/BoardConfigDolby.mk
