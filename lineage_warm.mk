@@ -17,6 +17,7 @@ TARGET_OPTIMIZED_DEXOPT := true
 TARGET_ENABLE_BLUR := true
 SURFACE_FLINGER_BOOST := true
 USE_REALITY_ENGINE := true
+BYPASS_CHARGE_SUPPORTED := true
 TARGET_BOOT_ANIMATION_RES := 720
 
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
@@ -46,6 +47,5 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Lunaris / OTA properties
 PRODUCT_PRODUCT_PROPERTIES += \
-    persist.sys.battery_bypass_supported=true \
     ro.lunaris.maintainer=Shyam-vadgama \
     lineage.updater.uri=https://raw.githubusercontent.com/shyam-vadgama/warm_ota/luna/ota.json
