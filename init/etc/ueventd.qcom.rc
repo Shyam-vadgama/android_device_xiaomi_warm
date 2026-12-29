@@ -612,3 +612,5 @@ subsystem mem_buf_vm
 
 # Battery
 /sys/class/qcom-battery                                 input_suspend                   0660    system  system
+/sys/class/qcom-battery                                 bypass_charging                 0660    system  system
+/sys/class/power_supply/battery                         charging_enabled                0660    system  system

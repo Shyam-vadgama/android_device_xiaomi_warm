@@ -46,5 +46,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Lunaris / OTA properties
 PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.battery_bypass_supported=true \
     ro.lunaris.maintainer=Shyam-vadgama \
     lineage.updater.uri=https://raw.githubusercontent.com/shyam-vadgama/warm_ota/luna/ota.json
